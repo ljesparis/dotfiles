@@ -31,9 +31,10 @@ require("lazy").setup({
 		-- Detect tabstop and shiftwidth automatically
 		{ "NMAC427/guess-indent.nvim" },
 
-		-- treesitter (pin master: the default `main` branch is the rewrite
-		-- that removes nvim-treesitter.configs, which treesitter.lua uses)
-		{ "nvim-treesitter/nvim-treesitter", branch = "master", build = ":TSUpdate" },
+		-- treesitter (main branch: the rewrite. master is archived/frozen and
+		-- unmaintained on 0.12. Parser install + queries only; highlight/indent
+		-- are wired up natively in after/plugin/treesitter.lua)
+		{ "nvim-treesitter/nvim-treesitter", branch = "main", build = ":TSUpdate" },
 
 		-- git
 		{ "lewis6991/gitsigns.nvim" },
