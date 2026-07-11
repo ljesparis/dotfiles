@@ -1,6 +1,6 @@
 require("mason").setup({})
 require("mason-lspconfig").setup({
-	ensure_installed = { "pyright", "zls", "rust_analyzer", "lua_ls", "clangd" },
+	ensure_installed = { "pyright", "zls", "lua_ls", "clangd" },
 	automatic_installation = true,
 	automatic_enable = true,
 })
@@ -24,6 +24,9 @@ vim.lsp.config("clangd", {
 --
 vim.lsp.config("lua_ls", {
 	capabilities = vim.tbl_deep_extend("force", {}, capabilities, {}),
+	cmd = { "lua-language-server" },
+	filetypes = { "lua" },
+	root_markers = { ".luarc.json", ".luarc.jsonc", ".git" },
 	settings = {
 		Lua = {
 			runtime = { version = "LuaJIT" },
@@ -42,12 +45,18 @@ vim.lsp.config("lua_ls", {
 --
 vim.lsp.config("rust_analyzer", {
 	capabilities = vim.tbl_deep_extend("force", {}, capabilities, {}),
-	cmd = { "rust-analyzer" },
+	-- Use the nightly toolchain's rust-analyzer (rustup default is nightly).
+	-- The rust stdlib source's own `library/Cargo.toml` uses the nightly-only
+	-- `profile-rustflags` cargo feature; stable cargo refuses to parse it
+	-- ("failed to run build scripts"). Running the nightly toolchain end-to-end
+	-- means RA's cargo subprocesses parse the sysroot manifest correctly.
+	cmd = { "rustup", "run", "nightly", "rust-analyzer" },
 	filetypes = { "rust" },
 	root_markers = { "Cargo.toml", ".git" },
-	single_file_support = true,
+	single_file_support = false,
 	settings = {
 		["rust-analyzer"] = {
+			check = { workspace = false },
 			diagnostics = {
 				enable = true,
 			},
@@ -60,6 +69,9 @@ vim.lsp.config("rust_analyzer", {
 		end
 	end,
 })
+-- rust_analyzer is no longer a mason package, so mason-lspconfig's
+-- automatic_enable won't start it. Enable it explicitly.
+vim.lsp.enable("rust_analyzer")
 
 --
 -- ZIG
@@ -145,6 +157,5 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 		-- open popup with lib doc
 		--		map("K", vim.lsp.buf.hover, "Hover")
-
 	end,
 })
