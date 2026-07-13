@@ -13,8 +13,10 @@ dotfiles/
 ├── shell/
 │   ├── .bashrc                   → ~/.bashrc
 │   └── .zshrc                    → ~/.zshrc
-└── nvim/
-    └── .config/nvim/             → ~/.config/nvim/
+├── nvim/
+│   └── .config/nvim/             → ~/.config/nvim/
+└── waybar/
+    └── .config/waybar/           → ~/.config/waybar/
 ```
 
 ## Apply on a new machine
@@ -26,7 +28,7 @@ brew install stow        # macOS
 
 git clone git@github.com:ljesparis/dotfiles.git ~/dotfiles
 cd ~/dotfiles
-stow tmux shell nvim     # symlink specific packages
+stow tmux shell nvim waybar  # symlink specific packages
 # stow */                # or every package at once
 ```
 
@@ -60,5 +62,8 @@ cd ~/dotfiles && stow <pkg>
 - **nvim**: config vendored (previously a standalone repo). `lazy-lock.json`
   pins plugin versions; lazy.nvim installs on first launch. Plugin installs
   live in `~/.local/share/nvim` — not tracked.
+- **waybar**: config vendored, split into modular jsonc
+  (`center/left-hand/right-hand.jsonc` + `modules/`) plus `style.css`.
+  Hyprland/Omarchy bar. Linux only.
 - **macOS extras**: Ghostty needs `macos-option-as-alt = true` in
   `~/.config/ghostty/config` for the `M-h/j/k/l` tmux pane navigation.
