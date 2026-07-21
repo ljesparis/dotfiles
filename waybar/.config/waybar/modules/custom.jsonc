@@ -50,5 +50,12 @@
     "tooltip": true,
     "on-click-right": "omarchy-voxtype-config",
     "on-click": "omarchy-voxtype-model"
+  },
+  "custom/dropdown": {
+    "exec": "~/.config/waybar/scripts/dropdown.sh status",
+    "on-click": "~/.config/waybar/scripts/dropdown.sh toggle",
+    "return-type": "json",
+    "interval": "once",
+    "signal": 9
   }
 }

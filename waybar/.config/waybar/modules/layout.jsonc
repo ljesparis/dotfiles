@@ -1,11 +1,6 @@
 {
   "modules-left": ["custom/omarchy", "hyprland/workspaces"],
   "modules-center": [
-    "clock",
-    "custom/updatespacman",
-    "custom/update"
-  ],
-  "modules-center": [
       "clock",
       "custom/weather",
       "custom/update",
@@ -15,6 +10,8 @@
       "custom/notification-silencing-indicator"
   ],
   "modules-right": [
+
+    "custom/dropdown",
     "pulseaudio",
     "cpu"
   ]
