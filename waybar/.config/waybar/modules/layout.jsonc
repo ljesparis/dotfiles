@@ -10,8 +10,6 @@
       "custom/notification-silencing-indicator"
   ],
   "modules-right": [
-
-    "custom/dropdown",
     "pulseaudio",
     "cpu"
   ]

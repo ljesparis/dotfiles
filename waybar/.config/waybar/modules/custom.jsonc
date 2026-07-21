@@ -14,11 +14,11 @@
     "interval": 21600
   },
   "custom/weather": {
-    "exec": "$OMARCHY_PATH/default/waybar/weather.sh",
+    "exec": "$HOME/.cargo/bin/wttrbar --hide-conditions",
     "return-type": "json",
-    "interval": 60,
-    "tooltip": false,
-    "on-click": "notify-send -u low \"$(omarchy-weather-status)\""
+    "interval": 3600,
+    "format": "{}",
+    "tooltip": true
   },
   "custom/screenrecording-indicator": {
     "on-click": "omarchy-capture-screenrecording",
@@ -50,12 +50,5 @@
     "tooltip": true,
     "on-click-right": "omarchy-voxtype-config",
     "on-click": "omarchy-voxtype-model"
-  },
-  "custom/dropdown": {
-    "exec": "~/.config/waybar/scripts/dropdown.sh status",
-    "on-click": "~/.config/waybar/scripts/dropdown.sh toggle",
-    "return-type": "json",
-    "interval": "once",
-    "signal": 9
   }
 }

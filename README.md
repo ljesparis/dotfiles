@@ -64,6 +64,11 @@ cd ~/dotfiles && stow <pkg>
   live in `~/.local/share/nvim` — not tracked.
 - **waybar**: config vendored, split into modular jsonc
   (`center/left-hand/right-hand.jsonc` + `modules/`) plus `style.css`.
-  Hyprland/Omarchy bar. Linux only.
+  Hyprland/Omarchy bar. Linux only. The weather module needs
+  [`wttrbar`](https://github.com/bjesus/wttrbar) — not vendored. Install with
+  `paru -S wttrbar` (AUR), or user-local without root via
+  `cargo install --git https://github.com/bjesus/wttrbar` (lands in
+  `~/.cargo/bin`). The module execs `$HOME/.cargo/bin/wttrbar`; adjust the path
+  in `modules/custom.jsonc` if you install it elsewhere.
 - **macOS extras**: Ghostty needs `macos-option-as-alt = true` in
   `~/.config/ghostty/config` for the `M-h/j/k/l` tmux pane navigation.

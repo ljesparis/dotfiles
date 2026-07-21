@@ -118,10 +118,3 @@ tooltip {
   min-width: 12px;
   margin: 0 0 0 7.5px;
 }
-
-#custom-dropdown {
-  padding: 0 10px;
-}
-#custom-dropdown.open {
-  color: @accent;
-}
