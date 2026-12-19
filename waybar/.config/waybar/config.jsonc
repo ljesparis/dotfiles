@@ -1,9 +1,0 @@
-{
-  "include": [
-        "~/.config/waybar/modules/core.jsonc",
-        "~/.config/waybar/modules/layout.jsonc",
-        "~/.config/waybar/modules/hyprland.jsonc",
-        "~/.config/waybar/modules/custom.jsonc",
-        "~/.config/waybar/modules/system.jsonc"
-  ]
-}
