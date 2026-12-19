@@ -10,6 +10,9 @@ conform.setup({
 		-- use default formatting for zig
 		zig = { lsp_format = "fallback" },
 
+		-- odinfmt is built alongside ols in ~/ols
+		odin = { "odinfmt" },
+
 		-- format python with whatever the project provides (venv-local).
 		-- Skip silently when none are installed instead of erroring on save.
 		python = function(bufnr)
@@ -24,6 +27,13 @@ conform.setup({
 			return {}
 		end,
 	},
+	formatters = {
+		odinfmt = {
+			command = vim.env.HOME .. "/ols/odinfmt",
+			args = { "-stdin" },
+			stdin = true,
+		},
+	},
 	default_format_opts = {
 		lsp_format = "fallback",
 	},
@@ -35,4 +45,3 @@ conform.setup({
 	notify_on_error = true,
 	notify_no_formatters = false,
 })
-

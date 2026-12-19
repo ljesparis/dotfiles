@@ -17,6 +17,7 @@ local ensure_installed = {
 	"python",
 	"typescript",
 	"rust",
+	"odin",
 }
 
 -- Install only the parsers we don't already have, so startup doesn't kick off

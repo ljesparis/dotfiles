@@ -90,6 +90,29 @@ vim.lsp.config("zls", {
 })
 
 --
+-- ODIN
+--
+-- ols is built from source in ~/ols (not a mason package), so enable it
+-- explicitly. Per-project settings go in an ols.json at the project root;
+-- the init_options below are the defaults when a project has none.
+vim.lsp.config("ols", {
+	capabilities = vim.tbl_deep_extend("force", {}, capabilities, {}),
+	cmd = { vim.env.HOME .. "/ols/ols" },
+	filetypes = { "odin" },
+	root_markers = { "ols.json", ".git" },
+	init_options = {
+		checker_args = "-strict-style",
+		enable_semantic_tokens = true,
+		enable_document_symbols = true,
+		enable_hover = true,
+		enable_snippets = true,
+		enable_inlay_hints_params = true,
+		enable_inlay_hints_default_params = true,
+	},
+})
+vim.lsp.enable("ols")
+
+--
 -- PYTHON
 --
 local function get_python_path(workspace)
