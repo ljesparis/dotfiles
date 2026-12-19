@@ -15,8 +15,6 @@ dotfiles/
 │   └── .zshrc                    → ~/.zshrc
 ├── nvim/
 │   └── .config/nvim/             → ~/.config/nvim/
-└── waybar/
-    └── .config/waybar/           → ~/.config/waybar/
 ```
 
 ## Apply on a new machine
