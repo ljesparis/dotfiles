@@ -56,6 +56,10 @@ vim.lsp.config("rust_analyzer", {
 	single_file_support = false,
 	settings = {
 		["rust-analyzer"] = {
+			-- Build into target/rust-analyzer instead of target/, so RA's
+			-- `cargo check` doesn't fight a terminal `cargo build` for the
+			-- target-dir lock or invalidate each other's build cache.
+			cargo = { targetDir = true },
 			check = { workspace = false },
 			diagnostics = {
 				enable = true,
