@@ -144,7 +144,9 @@ vim.lsp.config("pyright", {
 	filetypes = { "python" },
 	root_markers = { "pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", ".git" },
 	before_init = function(params, config)
-		local workspace = params.rootPath or vim.fn.getcwd()
+		-- Files with no root (stdlib, typeshed stubs) get rootPath = vim.NIL,
+		-- which is truthy in Lua, so check the type instead of using `or`.
+		local workspace = type(params.rootPath) == "string" and params.rootPath or vim.fn.getcwd()
 		config.settings.python.pythonPath = get_python_path(workspace)
 	end,
 	settings = {
