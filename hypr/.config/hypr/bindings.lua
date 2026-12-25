@@ -36,9 +36,6 @@ o.rebind("SUPER + SHIFT + Y", "YouTube", "omarchy-launch-browser https://youtube
 
 -- Remaining web apps in the default browser too
 for _, app in ipairs({
-  { "SUPER + SHIFT + C", "Calendar", "https://app.hey.com/calendar/weeks/" },
-  { "SUPER + SHIFT + E", "Email", "https://app.hey.com" },
-  { "SUPER + SHIFT + ALT + E", "New email", "https://app.hey.com/messages/new" },
   { "SUPER + SHIFT + ALT + G", "WhatsApp", "https://web.whatsapp.com/" },
   { "SUPER + SHIFT + P", "Google Photos", "https://photos.google.com/" },
   { "SUPER + SHIFT + S", "Google Maps", "https://maps.google.com/" },
@@ -48,7 +45,10 @@ for _, app in ipairs({
   o.rebind(app[1], app[2], "omarchy-launch-browser " .. app[3])
 end
 
--- No ChatGPT, Grok or Google Messages: drop Omarchy's default bindings too
+-- No ChatGPT, Grok, Google Messages or HEY: drop Omarchy's default bindings too
 hl.unbind("SUPER + SHIFT + A")
 hl.unbind("SUPER + SHIFT + ALT + A")
 hl.unbind("SUPER + SHIFT + CTRL + G")
+hl.unbind("SUPER + SHIFT + C")
+hl.unbind("SUPER + SHIFT + E")
+hl.unbind("SUPER + SHIFT + ALT + E")

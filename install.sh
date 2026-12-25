@@ -52,11 +52,15 @@ setup_omarchy() {
   fi
 
   step "Removing unused web apps"
-  for app in ChatGPT "Google Messages"; do
+  for app in ChatGPT "Google Messages" HEY; do
     if [[ -e "$HOME/.local/share/applications/$app.desktop" ]]; then
       OMARCHY_REMOVE_NOTIFY=false omarchy webapp remove "$app"
     fi
   done
+
+  # Omarchy sends email links to HEY unless told otherwise.
+  step "Email links: Firefox"
+  xdg-mime default firefox.desktop x-scheme-handler/mailto
 
   step "App icons: original"
   omarchy icons set original
