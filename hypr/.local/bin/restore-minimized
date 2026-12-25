@@ -1,0 +1,13 @@
+#!/bin/bash
+# Bring every minimized window back to the workspace it left, and focus the last one.
+last=""
+while read -r address workspace; do
+  [[ -n $workspace ]] || workspace=$(hyprctl activeworkspace -j | jq -r .id)
+  hyprctl dispatch "hl.dsp.window.move({ workspace = \"$workspace\", follow = false, window = \"address:$address\" })" >/dev/null
+  hyprctl dispatch "hl.dsp.window.tag({ tag = \"-omarchy-minimized-from-$workspace\", window = \"address:$address\" })" >/dev/null
+  last=$address
+done < <(hyprctl clients -j | jq -r '.[]
+  | select(.workspace.name == "special:minimized")
+  | "\(.address) \(first((.tags // [])[] | select(test("^omarchy-minimized-from-[0-9]+$")) | sub("^omarchy-minimized-from-"; "")) // "")"')
+[[ -n $last ]] && hyprctl dispatch "hl.dsp.focus({ window = \"address:$last\" })" >/dev/null
+exit 0

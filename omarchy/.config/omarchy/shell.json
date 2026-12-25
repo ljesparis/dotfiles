@@ -26,10 +26,6 @@
               "zone": "Europe/Madrid"
             },
             {
-              "name": "Los Angeles",
-              "zone": "America/Los_Angeles"
-            },
-            {
               "name": "New York",
               "zone": "America/New_York"
             },
@@ -102,7 +98,8 @@
       "spotify",
       "YouTube",
       "WhatsApp",
-      "bitwarden"
+      "bitwarden",
+      "GitHub"
     ],
     "visibility": "first-app"
   },

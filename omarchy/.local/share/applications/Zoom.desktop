@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Name=Zoom
+Exec=/home/ljesparis/.local/bin/webapp-handler-zoom-browser %u
+Terminal=false
+Type=Application
+Icon=zoom
+StartupNotify=true
+MimeType=x-scheme-handler/zoommtg;x-scheme-handler/zoomus
+StartupWMClass=chrome-app.zoom.us__wc_home-Default

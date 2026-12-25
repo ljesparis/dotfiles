@@ -1,0 +1,10 @@
+[Desktop Entry]
+Version=1.0
+Name=GitHub
+Comment=GitHub
+Exec=omarchy-launch-browser https://github.com/
+StartupWMClass=chrome-github.com__-Default
+Terminal=false
+Type=Application
+Icon=GitHub
+StartupNotify=true

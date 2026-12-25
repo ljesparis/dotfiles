@@ -16,24 +16,29 @@ dotfiles/
 ├── nvim/
 │   └── .config/nvim/             → ~/.config/nvim/
 ├── omarchy/
-│   └── .config/omarchy/shell.json → ~/.config/omarchy/shell.json
+│   ├── .config/omarchy/          → ~/.config/omarchy/ (shell.json, shell.toml)
+│   ├── .local/share/applications → web launchers that open in Firefox
+│   ├── .local/share/icons        → GitHub icon
+│   └── .local/bin                → mailto (HEY) and Zoom link handlers
+├── hypr/
+│   ├── .config/hypr/bindings.lua → ~/.config/hypr/bindings.lua
+│   └── .local/bin/restore-minimized
+└── install.sh                    # links everything and runs the setup commands
 ```
 
 ## Apply on a new machine
 
 ```bash
-# deps
-sudo pacman -S stow      # Arch
-brew install stow        # macOS
-
-git clone git@github.com:ljesparis/dotfiles.git ~/dotfiles
-cd ~/dotfiles
-stow tmux shell nvim waybar  # symlink specific packages
-# stow */                # or every package at once
+git clone https://github.com/ljesparis/dotfiles.git ~/dotfiles
+~/dotfiles/install.sh
 ```
 
-If a target file already exists, stow refuses — move/delete it first, then
-re-run `stow <pkg>`.
+`install.sh` installs stow if needed, links the packages, and on Omarchy also
+sets Firefox as the default browser, removes the ChatGPT and Google Messages
+launchers and picks the `original` icon set. It can be run again at any time.
+Files in the way are kept as `<file>.bak.<timestamp>`.
+
+To link a single package by hand: `cd ~/dotfiles && stow <pkg>`.
 
 ## Remove a package
 
@@ -76,5 +81,9 @@ cd ~/dotfiles && stow <pkg>
   The bar depends on [`sysmon`](https://github.com/ljesparis/sysmon), a CPU and
   memory widget — not vendored. It needs Zig 0.17.1 to build. Install with
   `git clone https://github.com/ljesparis/sysmon.git && ./sysmon/install.sh`.
+  The icon set is stored in `~/.local/state`, where Omarchy replaces the file,
+  so `install.sh` sets it with a command instead of a link. The HEY and Zoom
+  launchers hold the absolute path `/home/ljesparis`.
+- **hypr**: only `bindings.lua`; the other Hyprland files are Omarchy defaults.
 - **macOS extras**: Ghostty needs `macos-option-as-alt = true` in
   `~/.config/ghostty/config` for the `M-h/j/k/l` tmux pane navigation.
