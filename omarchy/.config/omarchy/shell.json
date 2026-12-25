@@ -93,6 +93,16 @@
     "omarchy.background"
   ],
   "dock": {
+    "pinned": [
+      "folio",
+      "omarchy-browser",
+      "omarchy-terminal",
+      "omarchy-agent",
+      "omacalc",
+      "spotify",
+      "YouTube",
+      "WhatsApp"
+    ],
     "visibility": "always"
   },
   "idle": {
