@@ -73,5 +73,8 @@ cd ~/dotfiles && stow <pkg>
 - **omarchy**: `shell.json` holds the Omarchy shell config (dock, bar, idle).
   Linux only. `omarchy dock` / `omarchy bar` write through the symlink, so
   changes show up in `git diff`.
+  The bar depends on [`sysmon`](https://github.com/ljesparis/sysmon), a CPU and
+  memory widget — not vendored. It needs Zig 0.17.1 to build. Install with
+  `git clone https://github.com/ljesparis/sysmon.git && ./sysmon/install.sh`.
 - **macOS extras**: Ghostty needs `macos-option-as-alt = true` in
   `~/.config/ghostty/config` for the `M-h/j/k/l` tmux pane navigation.

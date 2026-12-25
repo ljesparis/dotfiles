@@ -17,6 +17,9 @@
       ],
       "centerEnd": [
         {
+          "id": "ljesparis.sysmon"
+        },
+        {
           "cities": [
             {
               "name": "Madrid",
