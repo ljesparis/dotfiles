@@ -15,6 +15,8 @@ dotfiles/
 │   └── .zshrc                    → ~/.zshrc
 ├── nvim/
 │   └── .config/nvim/             → ~/.config/nvim/
+├── omarchy/
+│   └── .config/omarchy/shell.json → ~/.config/omarchy/shell.json
 ```
 
 ## Apply on a new machine
@@ -68,5 +70,8 @@ cd ~/dotfiles && stow <pkg>
   `cargo install --git https://github.com/bjesus/wttrbar` (lands in
   `~/.cargo/bin`). The module execs `$HOME/.cargo/bin/wttrbar`; adjust the path
   in `modules/custom.jsonc` if you install it elsewhere.
+- **omarchy**: `shell.json` holds the Omarchy shell config (dock, bar, idle).
+  Linux only. `omarchy dock` / `omarchy bar` write through the symlink, so
+  changes show up in `git diff`.
 - **macOS extras**: Ghostty needs `macos-option-as-alt = true` in
   `~/.config/ghostty/config` for the `M-h/j/k/l` tmux pane navigation.
