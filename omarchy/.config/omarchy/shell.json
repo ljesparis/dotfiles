@@ -101,7 +101,8 @@
       "omacalc",
       "spotify",
       "YouTube",
-      "WhatsApp"
+      "WhatsApp",
+      "bitwarden"
     ],
     "visibility": "always"
   },
