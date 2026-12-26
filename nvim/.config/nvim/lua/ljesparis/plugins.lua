@@ -49,6 +49,10 @@ require("lazy").setup({
 		{ "mason-org/mason.nvim" },
 		{ "mason-org/mason-lspconfig.nvim" },
 
+		-- debugger (adapters come from mason, see after/plugin/dap.lua)
+		{ "mfussenegger/nvim-dap" },
+		{ "igorlfs/nvim-dap-view" },
+
 		-- autocomplete (prebuilt rust binary auto-downloaded for the pinned tag)
 		{
 			"saghen/blink.cmp",

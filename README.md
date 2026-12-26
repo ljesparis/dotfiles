@@ -67,6 +67,9 @@ cd ~/dotfiles && stow <pkg>
 - **nvim**: config vendored (previously a standalone repo). `lazy-lock.json`
   pins plugin versions; lazy.nvim installs on first launch. Plugin installs
   live in `~/.local/share/nvim` — not tracked.
+  Debugging (C, C++, Odin, Zig, Python) is set up in `after/plugin/dap.lua`;
+  mason installs the adapters on first launch. Zig projects need
+  `.use_llvm = true` in `build.zig`'s `addExecutable` to show variables.
 - **waybar**: config vendored, split into modular jsonc
   (`center/left-hand/right-hand.jsonc` + `modules/`) plus `style.css`.
   Hyprland/Omarchy bar. Linux only. The weather module needs
