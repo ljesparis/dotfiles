@@ -17,9 +17,6 @@
       ],
       "centerEnd": [
         {
-          "id": "ljesparis.sysmon"
-        },
-        {
           "cities": [
             {
               "name": "Madrid",
@@ -73,6 +70,9 @@
         },
         {
           "id": "omarchy.audio"
+        },
+        {
+          "id": "ljesparis.sysmon"
         },
         {
           "id": "omarchy.monitor"
