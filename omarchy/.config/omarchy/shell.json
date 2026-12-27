@@ -72,13 +72,13 @@
           "id": "omarchy.audio"
         },
         {
-          "id": "ljesparis.sysmon"
-        },
-        {
           "id": "omarchy.monitor"
         },
         {
           "id": "omarchy.power"
+        },
+        {
+          "id": "ljesparis.sysmon"
         }
       ],
       "tray": []
